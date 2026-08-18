@@ -1,0 +1,72 @@
+{
+  "baseUrl": "https://your-site.example.com",
+  "users": 2000,
+  "durationSeconds": 60,
+  "rampUpSeconds": 30,
+  "requestTimeoutMs": 15000,
+  "thinkTimeMs": [200, 800],
+  "proxies": [],
+
+  "scenarios": [
+    {
+      "name": "browse_only",
+      "weight": 5,
+      "steps": [
+        { "name": "homepage", "method": "GET", "path": "/", "expectStatus": [200], "expectBodyContains": "</html>" },
+        { "name": "product_listing", "method": "GET", "path": "/products", "expectStatus": [200] },
+        { "name": "product_detail", "method": "GET", "path": "/products/1", "expectStatus": [200] }
+      ]
+    },
+
+    {
+      "name": "login_and_purchase",
+      "weight": 3,
+      "steps": [
+        { "name": "homepage", "method": "GET", "path": "/", "expectStatus": [200] },
+
+        {
+          "name": "login_page",
+          "method": "GET",
+          "path": "/login",
+          "expectStatus": [200],
+          "extract": {
+            "csrfToken": { "regex": "name=\"csrf_token\" value=\"([^\"]+)\"", "group": 1 }
+          }
+        },
+
+        {
+          "name": "login_submit",
+          "method": "POST",
+          "path": "/login",
+          "headers": { "Content-Type": "application/x-www-form-urlencoded" },
+          "body": "email=testuser@example.com&password=REPLACE_ME&csrf_token={{csrfToken}}",
+          "expectStatus": [200, 302]
+        },
+
+        { "name": "view_product", "method": "GET", "path": "/products/1", "expectStatus": [200] },
+
+        {
+          "name": "add_to_cart",
+          "method": "POST",
+          "path": "/cart/add",
+          "headers": { "Content-Type": "application/json" },
+          "body": { "productId": 1, "quantity": 1 },
+          "expectStatus": [200, 201]
+        },
+
+        { "name": "view_cart", "method": "GET", "path": "/cart", "expectStatus": [200], "expectBodyContains": "cart" },
+
+        { "name": "checkout_page", "method": "GET", "path": "/checkout", "expectStatus": [200, 302] }
+      ]
+    },
+
+    {
+      "name": "search_flow",
+      "weight": 2,
+      "steps": [
+        { "name": "search", "method": "GET", "path": "/search?q=shoes", "expectStatus": [200] },
+        { "name": "filter_results", "method": "GET", "path": "/search?q=shoes&sort=price", "expectStatus": [200] }
+      ]
+    }
+  ]
+}

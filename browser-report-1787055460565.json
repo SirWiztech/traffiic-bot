@@ -1,0 +1,82 @@
+{
+  "mode": "browser",
+  "baseUrl": "https://fortunexdigitals.wasmer.app",
+  "totalUsers": 200,
+  "durationSec": 60,
+  "rampUpSec": 30,
+  "requests": 125,
+  "successes": 0,
+  "failures": 125,
+  "throughputReqPerSec": 0.31004752408449165,
+  "latency": {
+    "min": 14999,
+    "avg": 18168.192,
+    "max": 32415,
+    "p50": 15017,
+    "p90": 27897,
+    "p95": 28388,
+    "p99": 31613
+  },
+  "byStep": {
+    "browse_home:homepage": {
+      "count": 29,
+      "failures": 29,
+      "p95": 28388
+    },
+    "browse_category:category": {
+      "count": 14,
+      "failures": 14,
+      "p95": 28389
+    },
+    "read_article:homepage": {
+      "count": 22,
+      "failures": 22,
+      "p95": 31610
+    },
+    "browse_home:blog_index": {
+      "count": 23,
+      "failures": 23,
+      "p95": 23998
+    },
+    "static_pages:about": {
+      "count": 2,
+      "failures": 2,
+      "p95": 32415
+    },
+    "browse_category:related_article": {
+      "count": 10,
+      "failures": 10,
+      "p95": 15664
+    },
+    "read_article:article": {
+      "count": 12,
+      "failures": 12,
+      "p95": 22405
+    },
+    "static_pages:contact": {
+      "count": 2,
+      "failures": 2,
+      "p95": 15355
+    },
+    "read_article:more_articles": {
+      "count": 9,
+      "failures": 9,
+      "p95": 15054
+    },
+    "static_pages:privacy": {
+      "count": 2,
+      "failures": 2,
+      "p95": 15125
+    }
+  },
+  "errorsByType": {
+    "error:page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fortunexdigitals.wasmer.app/\", waiting until \"load\"\u001b[22m\n": 51,
+    "error:page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fortunexdigitals.wasmer.app/category/side-hustles\", waiting until \"load\"\u001b[22m\n": 14,
+    "error:page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fortunexdigitals.wasmer.app/blog\", waiting until \"load\"\u001b[22m\n": 32,
+    "error:page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fortunexdigitals.wasmer.app/p/about\", waiting until \"load\"\u001b[22m\n": 2,
+    "error:page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fortunexdigitals.wasmer.app/blog/best-free-apps-that-pay-real-money\", waiting until \"load\"\u001b[22m\n": 10,
+    "error:page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fortunexdigitals.wasmer.app/blog/how-to-make-money-in-one-hour\", waiting until \"load\"\u001b[22m\n": 12,
+    "error:page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fortunexdigitals.wasmer.app/p/contact\", waiting until \"load\"\u001b[22m\n": 2,
+    "error:page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://fortunexdigitals.wasmer.app/p/privacy-policy\", waiting until \"load\"\u001b[22m\n": 2
+  }
+}

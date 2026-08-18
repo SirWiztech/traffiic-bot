@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Generated load-test reports
+report-*.json
+
+# Local config (copy of config.example.json, holds your real target URL)
+config.json
+
+# OS files
+.DS_Store
+Thumbs.db
